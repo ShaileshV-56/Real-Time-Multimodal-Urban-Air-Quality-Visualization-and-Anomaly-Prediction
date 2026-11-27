@@ -1,0 +1,19 @@
+Forecast input is generated synthetic hourly data, not CPCB or monitoring-station observations.
+Synthetic generator: 337 hourly rows from 2026-10-09 19:00:00 through 2026-10-23 19:00:00; seed=42; AR(1) residual coefficient=0.75; commute-hour peaks and Sunday reduction enabled.
+Generator pollutant baselines (PM2.5, PM10, NO2, SO2, CO, O3): 34, 58, 29, 9, 1.1, 42; residual noise scales: 7, 10, 5, 2, 0.25, 8; negative values are clamped at zero.
+Rolling-origin forecast configuration: initial=168 hours, period=72 hours, horizon=24 hours; Prophet additive mode with yearly seasonality off and weekly/daily seasonality on.
+ARIMA configuration: fixed ARIMA(1,0,0) with constant; no order-selection search was performed. Naive baseline repeats the final training observation.
+Anomaly evaluation: 33 synthetic anomalies (10% target, truncated count); seed=42; selected without replacement; add 2x each pollutant's median to selected values; Isolation Forest contamination=0.10, n_estimators=200, random_state=42.
+Anomaly labels are injected synthetic spikes, not verified real pollution events.
+Synthetic anomaly confusion matrix (TN, FP, FN, TP): 303, 1, 0, 33; precision=0.9706, recall=1.0000, F1=0.9851.
+Software versions: Python 3.13.4, pandas 2.3.3, NumPy 2.3.2, Matplotlib 3.10.6, Prophet 1.4.0, scikit-learn 1.7.2, statsmodels 0.15.0, SciPy 1.16.2, Streamlit 1.64.0.
+No real CPCB/API rows were loaded. Real columns in the comparison are blank, and the correlation CSV contains headers only; do not interpret either as a zero-error or zero-correlation result.
+Real forecast evaluation status: unavailable.
+Real anomaly evaluation status: unavailable; label source: none; training rows: 0; chronological test rows: 0; reason: No real CPCB observations were loaded..
+Real pollution-correlation rows: 0.
+ARIMA fallback folds: 0
+A nonzero count means those ARIMA folds use the documented naive fallback and should not be reported as fitted ARIMA results.
+Prophet fallback folds: 0
+A nonzero count means affected Prophet folds use the last-value fallback; the metrics CSV identifies those folds.
+PM2.5 rolling comparison: 72 held-out points across 3 chronological folds; duplicate timestamps: 0.
+Figure 1 draws each fold separately. Gaps between 24-hour test windows are excluded periods between cutoffs, not aligned predictions, and are intentionally left unconnected.

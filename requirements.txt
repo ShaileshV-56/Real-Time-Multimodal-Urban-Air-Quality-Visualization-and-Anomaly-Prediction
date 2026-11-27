@@ -1,0 +1,13 @@
+streamlit
+pandas
+numpy
+plotly
+matplotlib
+prophet
+scikit-learn
+shap
+requests
+streamlit-autorefresh
+scipy
+statsmodels
+pytest
